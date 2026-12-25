@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerseFlow: вірш на екрані, щойно його назвали</title>
+<meta name="description" content="Програма для церков: слухає мікрофон кафедри, розпізнає біблійні посилання українською і показує вірші на LED-екрані й телевізорах.">
+<meta name="theme-color" content="#141312">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64"><path d="M8 15c10-3 18-2 24 4v33c-6-6-14-7-24-4z" fill="#f3eee4"/><path d="M56 15c-10-3-18-2-24 4v33c6-6 14-7 24-4z" fill="#d1b477"/></symbol>
+  <symbol id="ok" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="down" viewBox="0 0 20 20"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg>VerseFlow</a>
+  <nav aria-label="Розділи">
+    <a class="link" href="#features">Можливості</a>
+    <a class="link" href="#install">Встановлення</a>
+    <a class="link" href="#faq">Питання</a>
+    <a class="btn small" href="#install">Завантажити</a>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="hero"><div class="wrap split">
+  <div class="intro">
+    <div class="badge">Для церков, де читають українською</div>
+    <h1>Пастор назвав вірш. <span>Він уже на екрані.</span></h1>
+    <p class="lead">VerseFlow слухає мікрофон кафедри, розуміє біблійні посилання і виводить текст на LED-екран та телевізори. Оператору лишається натиснути Enter.</p>
+    <div class="row">
+      <a class="btn" data-download href="https://github.com/alexlukian2/verseflow-app/releases/latest/download/VerseFlow-Setup.exe">Завантажити для Windows</a>
+      <a class="btn ghost" href="#features">Як це працює</a>
+    </div>
+    <ul class="ticks">
+      <li><svg><use href="#ok"/></svg>Windows 10 і 11</li>
+      <li><svg><use href="#ok"/></svg>Служіння без інтернету</li>
+      <li><svg><use href="#ok"/></svg>Переклад Огієнка</li>
+    </ul>
+  </div>
+
+  <div class="app" id="demo">
+    <div class="bar"><b><svg><use href="#logo"/></svg>Спробуйте тут</b><span class="live">Слухає</span></div>
+    <div class="body">
+      <h2 class="cap">Що сказав пастор · натисніть фразу</h2>
+      <div class="say">
+        <button type="button" aria-pressed="true" data-r="До римлян 8:28" data-t="28. І знаємо, що тим, хто любить Бога, хто покликаний Його постановою, усе допомагає на добре.">«До римлян, восьмий розділ, двадцять восьмий вірш»</button>
+        <button type="button" aria-pressed="false" data-r="Івана 3:16" data-t="16. Так бо Бог полюбив світ, що дав Сина Свого Однородженого, щоб кожен, хто вірує в Нього, не згинув, але мав життя вічне.">«Від Івана три шістнадцять»</button>
+        <button type="button" aria-pressed="false" data-r="Псалом 23:1" data-t="1. Псалом Давидів. Господь то мій Пастир, тому в недостатку не буду,">«Двадцять третій псалом»</button>
+      </div>
+      <div class="led" aria-live="polite"><p id="verse"></p><cite id="ref"></cite></div>
+      <h2 class="cap">Куди показувати · натисніть екран</h2>
+      <div class="tiles">
+        <button type="button" aria-pressed="true"><b>LED екран</b><i></i><small></small></button>
+        <button type="button" aria-pressed="true"><b>ТВ 1</b><i></i><small></small></button>
+        <button type="button" aria-pressed="false"><b>ТВ гурту</b><i></i><small></small></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="features" class="pad"><div class="wrap">
+  <div class="head"><div class="eyebrow">Можливості</div><h2>Менше метушні за пультом, більше уваги до служіння</h2></div>
+  <div class="bento">
+    <article class="wide">
+      <div class="modes" aria-hidden="true"><span class="on">Помічник</span><span>Авто</span><span>Слідування</span></div>
+      <h3>Ви вирішуєте, скільки довірити програмі</h3>
+      <p>«Помічник» пропонує почутий вірш і чекає на вашу згоду. «Авто» показує чітко названі місця одразу, а про сумнівні питає. «Слідування» гортає вірші, коли пастор читає далі.</p>
+    </article>
+    <article>
+      <div class="keys" aria-hidden="true"><kbd>рим 8 28</kbd><kbd>Enter</kbd></div>
+      <h3>Швидко й руками</h3>
+      <p>Друкуйте місце або слова з вірша. Забули перемкнути розкладку, і вийшло <kbd>hbv 8 28</kbd>? Теж спрацює.</p>
+    </article>
+    <article>
+      <div class="screens" aria-hidden="true"><span>Аа</span><span class="on">Аа</span></div>
+      <h3>Свій вигляд на кожному екрані</h3>
+      <p>Шрифт, розмір, кольори, фон і місце тексту окремо для LED-екрана й телевізорів. Або однаково на всіх, одним натисканням.</p>
+    </article>
+    <article>
+      <div class="plan" aria-hidden="true"><span>Рим 8:28</span><span>1 Кор 13:4</span><span>Пс 23</span></div>
+      <h3>План із конспекту</h3>
+      <p>Вставте текст проповіді, і програма сама вибере з нього всі місця Писання. Далі показуєте їх по черзі.</p>
+    </article>
+    <article>
+      <div class="keys" aria-hidden="true"><kbd>Esc</kbd></div>
+      <h3>Прибрати слова миттєво</h3>
+      <p>Одна клавіша ховає слайд з усіх екранів. Кожну гарячу клавішу можна змінити під себе.</p>
+    </article>
+    <article class="shot">
+      <div><h3>Усе служіння в одному вікні</h3><p>Почутий вірш, те, що зараз на екрані, і наступне місце за планом. Є темна й світла тема.</p></div>
+      <img src="panel.png" width="1536" height="790" loading="lazy" alt="Вікно VerseFlow: почутий вірш, вірш на екрані, план проповіді, мікрофон і перемикачі екранів">
+    </article>
+  </div>
+</div></section>
+
+<section id="install" class="pad band"><div class="wrap">
+  <div class="head"><div class="eyebrow">Встановлення</div><h2>Один файл. Решту інсталятор завантажить сам</h2></div>
+  <div class="split top-align">
+    <div class="card get">
+      <h3>Інсталятор для Windows</h3>
+      <p>Ставить програму, додає ярлик і завантажує все потрібне для розпізнавання мови.</p>
+      <a class="btn big" data-download href="https://github.com/alexlukian2/verseflow-app/releases/latest/download/VerseFlow-Setup.exe"><svg><use href="#down"/></svg>Завантажити VerseFlow</a>
+      <p class="fine">Версія 0.4 · Windows 10 / 11, 64-біт · 96 МБ</p>
+      <ul class="ticks col">
+        <li><svg><use href="#ok"/></svg>Без прав адміністратора</li>
+        <li><svg><use href="#ok"/></svg>Без реєстрації</li>
+        <li><svg><use href="#ok"/></svg>Оновлення не завантажує модель удруге</li>
+      </ul>
+    </div>
+    <div class="card what">
+      <div class="seg" role="group" aria-label="Відеокарта вашого комп'ютера">
+        <button type="button" data-gpu="1" aria-pressed="true">Є NVIDIA</button><button type="button" data-gpu="0" aria-pressed="false">Немає NVIDIA</button>
+      </div>
+      <h3>Що завантажиться на ваш комп'ютер</h3>
+      <dl>
+        <div><dt>Програма й Біблія</dt><dd>96 МБ</dd></div>
+        <div><dt>Модель української мови</dt><dd>1,6 ГБ</dd></div>
+        <div data-only-gpu><dt>Бібліотеки для відеокарти</dt><dd>1,3 ГБ</dd></div>
+        <div class="sum"><dt>Разом, один раз</dt><dd id="total"></dd></div>
+      </dl>
+      <p id="gpuNote" class="fine" aria-live="polite"></p>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><h3>Завантажте й запустіть</h3><p>Двічі клацніть файл. Для завантаження моделі потрібен інтернет.</p></li>
+    <li><h3>Оберіть мікрофон</h3><p>Подайте канал кафедри з пульта на комп'ютер через USB й виберіть його в налаштуваннях.</p></li>
+    <li><h3>Знайдіть екрани</h3><p>Натисніть «Знайти екрани». Програма побачить підключені монітори й сама візьме їхній розмір.</p></li>
+  </ol>
+</div></section>
+
+<section id="faq" class="pad"><div class="wrap narrow">
+  <h2>Часті питання</h2>
+  <div class="faq">
+    <details name="faq" open><summary>Чи потрібен інтернет під час служіння?</summary><p>Ні. Інтернет потрібен лише для встановлення. Розпізнавання мови й текст Біблії працюють на вашому комп'ютері.</p></details>
+    <details name="faq"><summary>Чи надсилається кудись голос пастора?</summary><p>Ні. Мова розпізнається на комп'ютері в церкві, звук нікуди не передається.</p></details>
+    <details name="faq"><summary>Який комп'ютер потрібен?</summary><p>Windows 10 або 11 і приблизно 5 ГБ вільного місця. Для розпізнавання наживо радимо відеокарту NVIDIA GTX 10-ї серії або новішу. Без неї голос розпізнаватиметься із затримкою, а ручне введення працює так само швидко.</p></details>
+    <details name="faq"><summary>А якщо програма почує не той вірш?</summary><p>У режимі «Помічник» на екран нічого не потрапляє без вашої згоди. Показаний вірш можна прибрати клавішею Esc або повернути попередній через Ctrl+Z.</p></details>
+    <details name="faq"><summary>Скільки екранів можна підключити?</summary><p>Стільки, скільки підтримує ваша відеокарта. Кожен екран вмикається й вимикається окремо.</p></details>
+    <details name="faq"><summary>Чому Windows попереджає про невідомого видавця?</summary><p>Інсталятор ще не має платного цифрового підпису, тому Windows може показати попередження SmartScreen. Завантажуйте файл лише з цієї сторінки.</p></details>
+  </div>
+</div></section>
+
+<section class="wrap last"><div class="cta">
+  <div><h2>Слово має бути видно всім у залі</h2><p>Встановіть VerseFlow до неділі й спробуйте на репетиції.</p></div>
+  <a class="btn big" data-download href="https://github.com/alexlukian2/verseflow-app/releases/latest/download/VerseFlow-Setup.exe">Завантажити для Windows</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg>VerseFlow</a>
+  <span>Текст Біблії: переклад Івана Огієнка</span>
+</div></footer>
+
+<script>
+const $ = (s) => document.querySelectorAll(s), one = (s) => document.querySelector(s);
+const press = (all, b) => all.forEach(x => x.setAttribute('aria-pressed', x === b));
+
+const say = $('.say button');
+const showVerse = (b) => { press(say, b); one('#verse').textContent = b.dataset.t; one('#ref').textContent = b.dataset.r; };
+say.forEach(b => b.onclick = () => showVerse(b));
+showVerse(say[0]);
+
+$('.tiles button').forEach(b => {
+  const draw = () => b.querySelector('small').textContent = b.getAttribute('aria-pressed') === 'true' ? 'показує' : 'вимкнено';
+  b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); draw(); };
+  draw();
+});
+
+const gpu = $('.seg button');
+const showGpu = (b) => {
+  press(gpu, b);
+  const yes = b.dataset.gpu === '1';
+  one('[data-only-gpu]').classList.toggle('off', !yes);
+  one('[data-only-gpu] dd').textContent = yes ? '1,3 ГБ' : 'не потрібні';
+  one('#total').textContent = yes ? '≈ 3 ГБ' : '≈ 1,7 ГБ';
+  one('#gpuNote').textContent = yes
+    ? 'Для GTX 10-ї серії та новіших. Інсталятор сам перевірить вашу карту.'
+    : 'Розпізнавання працюватиме на процесорі, із затримкою.';
+};
+gpu.forEach(b => b.onclick = () => showGpu(b));
+showGpu(gpu[0]);
+</script>
+</body>
+</html>
